@@ -1,0 +1,9 @@
+scenario_id,scenario_type,label,actor,start,end,n_events,description
+SC-0001,fp_deploy,0,svc-cicd,2026-12-26T02:35:00Z,2026-12-26T02:37:33Z,14,Déploiement Terraform légitime par svc-cicd : rafale d'attachements/politiques sur des rôles applicatifs (nuit ou jour)
+SC-0002,fp_breakglass,0,bob-admin,2026-12-25T15:23:11Z,2026-12-25T15:23:22Z,2,"Attribution approuvée d'AdministratorAccess à un rôle break-glass par un admin, heures ouvrées, IP du bureau"
+SC-0003,fp_key_rotation,0,svc-cicd,2026-12-27T03:13:00Z,2026-12-27T03:22:55Z,6,Rotation planifiée des clés d'accès : chaque compte de service crée puis supprime une clé (CreateAccessKey en rafale)
+SC-0004,fp_onboarding,0,bob-admin,2026-12-25T16:37:35Z,2026-12-25T16:38:02Z,3,"Création légitime d'un nouveau compte de service par un admin (CreateUser + AttachUserPolicy + CreateAccessKey), heures ouvrées"
+SC-0005,s_trust_policy,1,svc-compromised,2026-12-26T04:19:43Z,2026-12-26T04:20:38Z,2,"svc-compromised modifie la politique de confiance de deploy-role pour autoriser un compte externe, puis assume le rôle"
+SC-0006,s_backdoor_user,1,svc-compromised,2026-12-26T02:18:06Z,2026-12-26T02:18:39Z,3,"svc-compromised crée un utilisateur « support-* », lui donne AdministratorAccess et une clé d'accès"
+SC-0007,s_stealth_known_ip,1,svc-cicd,2026-12-25T16:09:20Z,2026-12-25T16:09:20Z,1,"Cas difficile : depuis l'IP et l'outil habituels de la CI, svc-cicd remplace app-policy par une politique « *:* »"
+SC-0008,s_self_escalation,1,svc-compromised,2026-12-27T00:00:28Z,2026-12-27T00:01:17Z,4,"svc-compromised s'attribue AdministratorAccess (nuit, IP inconnue, outil de type Kali)"
